@@ -8,6 +8,7 @@ public class AudioController : MonoBehaviour
 {
     [Header("Sounds")]
     public AudioSource audioSource;
+    public AudioSource phoneAudioSource;
     public AudioClip metallicThump;
     public AudioClip buttonWork;
     public AudioClip buttonFail;
@@ -21,8 +22,16 @@ public class AudioController : MonoBehaviour
     public AudioClip neckSnap;
     public AudioClip ramJumpscare;
     public AudioClip malJumpscare;
+    public AudioClip clockJumpscare;
+    public AudioClip tickTock;
 
     public AudioClip placeholder;
+    [Header("Phone")]
+    IEnumerator callRoutine = null;
+    public AudioClip basicPhoneCall;
+    public AudioClip hardPhoneCall;
+    public AudioClip hangUp;
+    public GameObject PhoneCanvas;
     [Header("Red filter")]
     public GameObject redFilter;
     [Header("Blur Settings")]
@@ -45,7 +54,8 @@ public class AudioController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();
+        //audioSource = GetComponent<AudioSource>();
+        //phoneAudioSource = GetComponent<AudioSource>();
         redFilter.SetActive(false);
         blurVolume.enabled = false;
         camStartX = camera.transform.position.x;
@@ -82,6 +92,37 @@ public class AudioController : MonoBehaviour
         }
 
     }
+    public void PlayTickTock()
+    {
+        audioSource.PlayOneShot(tickTock, 0.5f);
+    }
+    public void PlayCall(bool basic)
+    {
+        PhoneCanvas.SetActive(true);
+        if (basic)
+        {
+            phoneAudioSource.PlayOneShot(basicPhoneCall, 1f);
+            callRoutine = WaitForCallEnd(basicPhoneCall);
+        }
+        else
+        {
+            phoneAudioSource.PlayOneShot(hardPhoneCall, 1f);
+            callRoutine = WaitForCallEnd(hardPhoneCall);
+        }
+        StartCoroutine(callRoutine);
+    }
+    public IEnumerator WaitForCallEnd(AudioClip phoneCall)
+    {
+        yield return new WaitForSeconds(phoneCall.length);
+        PhoneCanvas.SetActive(false);
+    }
+    public void StopCall()
+    {
+        audioSource.PlayOneShot(hangUp, 1f);
+        PhoneCanvas.SetActive(false);
+        StopCoroutine(callRoutine);
+        phoneAudioSource.Stop();
+    }
     public IEnumerator PlayOneShotDelayed(AudioClip clip, float delay)
     {
         yield return new WaitForSeconds(delay);
@@ -109,6 +150,7 @@ public class AudioController : MonoBehaviour
     public IEnumerator Jumpscare(string entity)
     {
         var tablet = FindAnyObjectByType<TabletController>();
+        var shaderController = FindAnyObjectByType<ScreenShaderController>();
         tablet.CloseTablet();
         if(!jumpscared)
         {
@@ -131,6 +173,7 @@ public class AudioController : MonoBehaviour
             else if (entity == "Malwerewolf")
             {
                 audioSource.PlayOneShot(malJumpscare, 1f);
+                shaderController.PlayGlitchAnimation();
                 yield return new WaitForSeconds(malJumpscare.length);
                 SceneManager.LoadScene("DeathScreenMalWerewolf");
             }
@@ -139,6 +182,12 @@ public class AudioController : MonoBehaviour
                 audioSource.PlayOneShot(ramJumpscare, 1f);
                 yield return new WaitForSeconds(ramJumpscare.length);
                 SceneManager.LoadScene("DeathScreenRampage");
+            }
+            else if (entity == "Clock'N")
+            {
+                audioSource.PlayOneShot(clockJumpscare, 1f);
+                yield return new WaitForSeconds(clockJumpscare.length);
+                SceneManager.LoadScene("DeathScreenClock");
             }
         }
     }

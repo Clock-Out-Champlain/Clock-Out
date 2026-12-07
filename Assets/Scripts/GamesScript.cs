@@ -285,6 +285,8 @@ public class GamesScript : MonoBehaviour
 
     public void StartRandomGame()
     {
+        var tabletController = FindAnyObjectByType<TabletController>();
+
         StopGameTransition();
 
         List<GameType> availableGames = new List<GameType>();
@@ -315,26 +317,27 @@ public class GamesScript : MonoBehaviour
         HideAllMiniGames();
 
         currentGame = selectedGame;
-
-        switch (currentGame)
+        if (tabletController.tabletUp == true)
         {
-            case GameType.Math:
-                mathCanvas.SetActive(true);
-                GenerateMathQuestion();
-                break;
+            switch (currentGame)
+            {
+                case GameType.Math:
+                    mathCanvas.SetActive(true);
+                    GenerateMathQuestion();
+                    break;
 
-            case GameType.Character:
-                characterCanvas.SetActive(true);
-                GenerateCharacterSequence();
-                break;
+                case GameType.Character:
+                    characterCanvas.SetActive(true);
+                    GenerateCharacterSequence();
+                    break;
 
-            case GameType.Simon:
-                simonCanvas.SetActive(true);
-                GenerateSimonSequence();
-                break;
+                case GameType.Simon:
+                    simonCanvas.SetActive(true);
+                    GenerateSimonSequence();
+                    break;
+            }
+                Debug.Log("Selected game: " + currentGame);
         }
-
-        Debug.Log("Selected game: " + currentGame);
     }
 
     private bool AreAllSimonButtonsAssigned()

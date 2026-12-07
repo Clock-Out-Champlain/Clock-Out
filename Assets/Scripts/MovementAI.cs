@@ -251,6 +251,8 @@ public class MovementAI : MonoBehaviour
             }
             else
             {
+                currentPoint = "Office";
+                updatePosition(currentPoint);
                 StartCoroutine(audioPlayer.Jumpscare("Rampage"));
                 Debug.Log("Jumpscare");
             }
@@ -308,6 +310,10 @@ public class MovementAI : MonoBehaviour
         else if (currentPoint == "Final")
         {
             entitySprite.transform.position = new Vector3(66.2757f, 13.4f, 53.6f);
+        }
+        else if (currentPoint == "Office")
+        {
+            entitySprite.transform.position = new Vector3(69.3f, 15.46f, -14.5f);
         }
     }
 }

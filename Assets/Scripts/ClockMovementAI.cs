@@ -8,6 +8,7 @@ public class ClockMovementAI : MonoBehaviour
     float clockTimer;
     public int clockHours;
     public int clockMinutes;
+    public bool ticking;
     // The ai level of the entity
     public string currentPoint;
     [Header("Debug text ui")]
@@ -15,13 +16,17 @@ public class ClockMovementAI : MonoBehaviour
     [Header("Sprite")]
     public GameObject entitySprite;
 
+    private float tickTockTimer;
+
     public DoorController doorController;
     public MainMenu mainMenu;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        ticking = false;
         currentPoint = "0";
+        tickTockTimer = 0;
         GameObject entitySprite = GameObject.Find("Clock'N");
     }
 
@@ -29,9 +34,16 @@ public class ClockMovementAI : MonoBehaviour
     void Update()
     {
         var clock = FindAnyObjectByType<Clock>();
+        var audioPlayer = FindAnyObjectByType<AudioController>();
+        tickTockTimer += Time.deltaTime;
         clockTimer = clock.clockTimer;
         clockHours = clock.clockHours;
         clockMinutes = clock.clockMinutes;
+        if (tickTockTimer >= 2 && ticking)
+        {
+            audioPlayer.PlayTickTock();
+            tickTockTimer = 0;
+        }
         CheckTime();
         UpdateDebugInfo();
     }
@@ -42,9 +54,11 @@ public class ClockMovementAI : MonoBehaviour
     void CheckTime()
     {
         var clock = FindAnyObjectByType<Clock>();
+        var audioPlayer = FindAnyObjectByType<AudioController>();
         int clockHourEnd = clock.clockHourEnd;
         if (clockHours >= clockHourEnd - 2 && currentPoint == "0")
         {
+            ticking = true;
             UpdatePosition("4s");
             currentPoint = "4s";
         }
@@ -57,6 +71,12 @@ public class ClockMovementAI : MonoBehaviour
         {
             UpdatePosition("Office");
             currentPoint = "Office";
+        }
+        else if (clockHours >= clockHourEnd)
+        {
+            currentPoint = "Office Jumpscare";
+            UpdatePosition(currentPoint);
+            StartCoroutine(audioPlayer.Jumpscare("Clock'N"));
         }
     }
     void UpdatePosition(string currentPoint)
@@ -102,6 +122,11 @@ public class ClockMovementAI : MonoBehaviour
         {
             entitySprite.transform.position = new Vector3(67.8f, 38.1f, -9.57f);
             entitySprite.transform.eulerAngles = new Vector3(180f, 180f, 0f);
+        }
+        else if (currentPoint == "Office Jumpscare")
+        {
+            entitySprite.transform.position = new Vector3(66.9f, 12.9f, -25.84f);
+            entitySprite.transform.eulerAngles = new Vector3(0f, 0f, 0f);
         }
     }
 }

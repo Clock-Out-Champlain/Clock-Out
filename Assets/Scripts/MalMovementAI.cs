@@ -268,6 +268,7 @@ public class MalMovementAI : MonoBehaviour
             else
             {
                 Debug.Log("Jumpscare");
+                currentPoint = "Office";
                 jumpscare();
             }
         }
@@ -290,7 +291,7 @@ public class MalMovementAI : MonoBehaviour
     {
         var audioPlayer = FindAnyObjectByType<AudioController>();
         var batteryScript = FindAnyObjectByType<BatteryDisplay>();
-        if (batteryScript.batteryAmount >= 0)
+        if (batteryScript.batteryAmount > 0)
         {
             batteryScript.batteryAmount -= jumpscareDrainAmount;
             audioPlayer.PowerDrain();
@@ -299,6 +300,7 @@ public class MalMovementAI : MonoBehaviour
         }
         else
         {
+            updatePosition(currentPoint);
             StartCoroutine(audioPlayer.Jumpscare("Malwerewolf"));
         }
         
@@ -342,6 +344,10 @@ public class MalMovementAI : MonoBehaviour
         else if (currentPoint == "Final")
         {
             entitySprite.transform.position = new Vector3(67.5f, 13.4f, 64.89f);
+        }
+        else if (currentPoint == "Office")
+        {
+            entitySprite.transform.position = new Vector3(68.1f, 11.59f, -26.09f);
         }
     }
 }

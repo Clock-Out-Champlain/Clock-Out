@@ -74,6 +74,7 @@ public class MainMenu : MonoBehaviour
     // Saves the chosen difficulty and loads the game.
     private void StartWithDifficulty(int difficulty)
     {
+        var audioPlayer = FindAnyObjectByType<AudioController>();
         var ram = FindAnyObjectByType<MovementAI>();
         var mal = FindAnyObjectByType<MalMovementAI>();
         var eye = FindAnyObjectByType<EyeMovementAI>();
@@ -82,6 +83,7 @@ public class MainMenu : MonoBehaviour
        if (difficulty == 0)
         {
             Debug.Log("Selected difficulty: 0");
+            audioPlayer.PlayCall(true);
             ram.ChangeAIDifficulty(0);
             mal.ChangeAIDifficulty(0);
             eye.ChangeAIDifficulty(0);
@@ -90,6 +92,7 @@ public class MainMenu : MonoBehaviour
         else if (difficulty == 1)
         {
             Debug.Log("Selected difficulty: 1");
+            audioPlayer.PlayCall(true);
             ram.ChangeAIDifficulty(1);
             mal.ChangeAIDifficulty(1);
             eye.ChangeAIDifficulty(1);
@@ -98,6 +101,7 @@ public class MainMenu : MonoBehaviour
         else if (difficulty == 2)
         {
             Debug.Log("Selected difficulty: 2");
+            audioPlayer.PlayCall(false);
             ram.ChangeAIDifficulty(2);
             mal.ChangeAIDifficulty(2);
             eye.ChangeAIDifficulty(2);

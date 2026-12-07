@@ -30,11 +30,6 @@ public class Clock : MonoBehaviour
         clockHours = (int)(clockTimer / hourLength) + clockHourStart;
         clockMinutes = (int)(clockTimer % hourLength);
         updateClock();
-        if (clockHours >= clockHourEnd)
-        {
-            SceneManager.LoadScene("DeathScreenClock");
-        }
-
     }
     void updateClock()
     {
