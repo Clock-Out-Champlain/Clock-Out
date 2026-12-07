@@ -1,81 +1,84 @@
-Clock-Out — Development Postmortem
+# Clock-Out — Development Postmortem Devlog
+**By Bryce Dion**
 
-By Bryce Dion
+## 1. About the Game
 
-1. Project Overview
+Clock-Out is a horror game that we made using Unity. It is inspired by games like Five Nights at Freddy's, where you have to complete tasks while keeping track of what is happening around you.
 
-Clock-Out is a horror game that we made in Unity. It is inspired by games like Five Nights at Freddy's. The player has to complete different tasks while keeping track of what is going on around them.
+I worked on this project with Carl. We used Unity to build the game and GitHub to share our work and keep track of changes.
 
-I worked on this game with Carl. We used Unity to make the game and GitHub to share our work and keep track of changes.
+The main idea of the game is to have the player use a tablet to complete different tasks and minigames while managing their battery. The game has a few different minigames, including math, character-based tasks, and Simon Says.
 
-The main idea of the game is that you use a tablet to complete different minigames and tasks while trying to manage your battery.
+## 2. What Went Well
 
-2. What Went Well
+One thing that went well was getting the main parts of the game working. We were able to get multiple features into the game and have them work together.
 
-One thing that went well was getting most of the main parts of the game working. We were able to make different systems and get them working together.
+Some of the things we got working were:
 
-Some of the things we added were:
-
-- A tablet that you can open and close by pressing E.
+- A tablet that the player can open and close by pressing E.
 - Different minigames like math, characters, and Simon Says.
-- A task counter that shows how many tasks you have finished.
-- The main area with the safe area, security door, and hallway.
-- A battery system that slowly drains while you play.
+- A task counter that shows how many tasks the player has completed.
+- A battery system that slowly drains while playing.
+- The main game area, including the safe area, security door, and hallway.
 
-We also used GitHub to keep everything organized and see what changes we made to the project.
+I'm also happy with how the project started coming together as we added more things. At first, we had different features to work on, but eventually they started connecting into an actual playable game.
 
-3. Problems We Ran Into
+## 3. Mistakes and Problems We Ran Into
 
-One of the hardest parts was getting everything to work together. Sometimes we would get one thing working and then something else would stop working.
+One of the biggest problems we ran into was getting everything to work together. Sometimes something would work by itself, but when we connected it to another part of the game, it would cause problems.
 
-For example, we had some issues with the tablet and making sure the game timer kept running when you closed it. We also had to work on getting the minigames connected to the task system.
+For example, we had to work on the tablet system and make sure the game timer kept running when the tablet was closed. We also had to make sure the minigames connected properly with the task system.
 
-Another thing was making sure the game was actually playable and that everything made sense when you were playing it.
+Another thing we learned was that just because something looks like it works in Unity doesn't mean it will work the way we want when someone actually plays the game.
 
-4. Changes We Made
+We had to go back and fix things, test them again, and make changes until they worked better.
 
-While working on the game, we made a bunch of changes to fix things and make the game better.
+## 4. Testing the Game
 
-Some of the changes we made were:
+Testing was an important part of working on Clock-Out because it helped us see how the game actually played instead of just looking at the different features.
 
-- Fixed the lighting in the game.
-- Worked on making the tablet work better.
-- Adjusted the battery drain.
-- Added and improved the task counter.
-- Added Textures
-- Worked on the main game area.
-- Updated things like the README, POC, risk list, and test plan.
+We recorded gameplay so we could look back at how a full run went. During one of the recordings, the run looked like it was going to be a win, but I ended up dying right at the last second.
 
-We also recorded a gameplay video so we could see how the game played and find things that needed fixing.
+This showed that even when the game seems to be working, you still need to play through it and see how everything feels.
 
-5. What I Learned
+Testing also helped us notice things that needed more work, whether it was gameplay, the different systems, or how things looked.
 
-I learned a lot from working on this project, especially about how different parts of a game work together.
+## 5. What I'm Proud Of
 
-One thing I learned is that just because something works by itself doesn't mean it will work when you put it together with everything else.
+One thing I'm proud of is that we were able to get a playable game together with multiple different systems.
 
-I also got more experience using Unity, GitHub, and working with different parts of a game.
+I think getting the tablet and minigames working was one of the bigger accomplishments because they are important parts of the gameplay.
 
-I think testing is also a really important part of making a game because you can find problems that you might not notice when you are just looking at the code.
+I'm also proud of the progress we made with the main environment and getting the different parts of the game to come together.
 
-6. What We Could Do Better
+It was interesting seeing how the project changed from working on separate features to having something that we could actually play and show other people.
+
+## 6. Working as a Team
+
+Working with Carl was a different experience because we had to work together on the same project and make sure things were organized.
+
+We used GitHub to share our work, upload changes, and keep track of what was being worked on.
+
+One thing I learned from working in a group is that communication and keeping things organized are important. When working on a game, different parts can depend on each other, so you have to make sure everything works together.
+
+It also helped to have someone else working on the project because we could work on different things and help get the game closer to being finished.
+
+## 7. What We Could Improve
 
 If we had more time to work on Clock-Out, there are still some things I would want to improve.
 
-I would like to make the game look better, improve some of the gameplay, and make sure all the systems work together without problems.
+We could spend more time making the environment look better, improving the gameplay, and making sure all the systems work smoothly together.
 
-We could also add more things for the player to do and make the objectives easier to understand.
+I would also like to have more time for testing so we could catch problems earlier and make sure the game is working how we want it to.
 
-I think we could have also spent more time testing everything before calling it finished.
+There is always something else that could be added or improved, but I think it is important to get the main parts working properly before adding too many new features.
 
-7. Final Thoughts
+## 8. Final Thoughts
 
-Overall, I think Clock-Out was a good project to work on because it gave us a chance to make an actual game and work with different systems in Unity.
+Overall, I think Clock-Out was a good project to work on because it gave us a chance to make an actual game and learn more about how everything works together.
 
-There were definitely some difficult parts, especially with programming and trying to fix bugs. Sometimes fixing one thing would cause another problem, so we had to go back and figure out what was happening.
+There were definitely some difficult parts, especially when it came to programming and fixing bugs. Sometimes fixing one thing would cause another problem, and we had to go back and figure out what was wrong.
 
-Even though there were some challenges, I learned a lot from making this game. I got more experience with Unity, programming, GitHub, and working with someone else on a game.
+I also got more experience using Unity and GitHub and learned more about what it takes to work on a game with someone else.
 
-One of the biggest things I learned is that making a game isn't just about getting everything to work. You also have to test it, fix problems, and make sure it is actually fun and playable for someone else.
-
-
+The biggest thing I learned is that making a game isn't just about getting it to run. You also have to test it, fix problems, and make sure it is actually playable and enjoyable for other people.
