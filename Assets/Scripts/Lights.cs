@@ -19,9 +19,8 @@ public class Lights : MonoBehaviour
         redLight4.SetActive(true);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void TurnOffOfficeLight()
     {
-        
+        officeLight.SetActive(false);
     }
 }

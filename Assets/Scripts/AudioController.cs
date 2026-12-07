@@ -47,6 +47,7 @@ public class AudioController : MonoBehaviour
     static bool eyeDeathSoroutineStarted = false;
     float camMoveTimer = 0;
     public GameObject camera;
+    public GameObject officeLight;
     [Header("Doorman voice clips")]
     public float doormanVoiceClipCooldown;
     public int doormanVoiceClipCooldownLength;
@@ -222,6 +223,7 @@ public class AudioController : MonoBehaviour
     }
     public void PowerOut()
     {
+        officeLight.SetActive(false);
         audioSource.PlayOneShot(powerOut, 0.5f);
     }
     public void PlayDoorThump()

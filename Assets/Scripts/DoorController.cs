@@ -143,7 +143,7 @@ public class DoorController : MonoBehaviour
         {
             if (!voiceClipPlayed)
             {
-                audioPlayer.PlayDoormanVoiceClip();
+                //audioPlayer.PlayDoormanVoiceClip();
                 voiceClipPlayed = true;
             }
             entitySprite.SetActive(true);
