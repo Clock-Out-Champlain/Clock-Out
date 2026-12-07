@@ -209,8 +209,10 @@ public class AudioController : MonoBehaviour
         float y = camStartY * Mathf.Cos(t);
         camera.transform.position = new Vector3(x, y, camera.transform.position.z);
         camera.transform.eulerAngles = new Vector3(0f, 90f, camAngleZ);
-        if (y <= 1.5f)
+        if (y <= 3.5f)
         {
+            y = 3.5f;
+            camera.transform.position = new Vector3(x, y, camera.transform.position.z);
             camMoveFinished = true;
         }
     }
