@@ -1,0 +1,81 @@
+Clock-Out — Development Postmortem
+
+By Bryce Dion
+
+1. Project Overview
+
+Clock-Out is a horror game that we made in Unity. It is inspired by games like Five Nights at Freddy's. The player has to complete different tasks while keeping track of what is going on around them.
+
+I worked on this game with Carl. We used Unity to make the game and GitHub to share our work and keep track of changes.
+
+The main idea of the game is that you use a tablet to complete different minigames and tasks while trying to manage your battery.
+
+2. What Went Well
+
+One thing that went well was getting most of the main parts of the game working. We were able to make different systems and get them working together.
+
+Some of the things we added were:
+
+- A tablet that you can open and close by pressing E.
+- Different minigames like math, characters, and Simon Says.
+- A task counter that shows how many tasks you have finished.
+- The main area with the safe area, security door, and hallway.
+- A battery system that slowly drains while you play.
+
+We also used GitHub to keep everything organized and see what changes we made to the project.
+
+3. Problems We Ran Into
+
+One of the hardest parts was getting everything to work together. Sometimes we would get one thing working and then something else would stop working.
+
+For example, we had some issues with the tablet and making sure the game timer kept running when you closed it. We also had to work on getting the minigames connected to the task system.
+
+Another thing was making sure the game was actually playable and that everything made sense when you were playing it.
+
+4. Changes We Made
+
+While working on the game, we made a bunch of changes to fix things and make the game better.
+
+Some of the changes we made were:
+
+- Fixed the lighting in the game.
+- Worked on making the tablet work better.
+- Adjusted the battery drain.
+- Added and improved the task counter.
+- Added Textures
+- Worked on the main game area.
+- Updated things like the README, POC, risk list, and test plan.
+
+We also recorded a gameplay video so we could see how the game played and find things that needed fixing.
+
+5. What I Learned
+
+I learned a lot from working on this project, especially about how different parts of a game work together.
+
+One thing I learned is that just because something works by itself doesn't mean it will work when you put it together with everything else.
+
+I also got more experience using Unity, GitHub, and working with different parts of a game.
+
+I think testing is also a really important part of making a game because you can find problems that you might not notice when you are just looking at the code.
+
+6. What We Could Do Better
+
+If we had more time to work on Clock-Out, there are still some things I would want to improve.
+
+I would like to make the game look better, improve some of the gameplay, and make sure all the systems work together without problems.
+
+We could also add more things for the player to do and make the objectives easier to understand.
+
+I think we could have also spent more time testing everything before calling it finished.
+
+7. Final Thoughts
+
+Overall, I think Clock-Out was a good project to work on because it gave us a chance to make an actual game and work with different systems in Unity.
+
+There were definitely some difficult parts, especially with programming and trying to fix bugs. Sometimes fixing one thing would cause another problem, so we had to go back and figure out what was happening.
+
+Even though there were some challenges, I learned a lot from making this game. I got more experience with Unity, programming, GitHub, and working with someone else on a game.
+
+One of the biggest things I learned is that making a game isn't just about getting everything to work. You also have to test it, fix problems, and make sure it is actually fun and playable for someone else.
+
+
